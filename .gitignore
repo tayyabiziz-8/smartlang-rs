@@ -1,0 +1,7 @@
+/target
+/out
+*.dot
+*.png
+.DS_Store
+.vscode/
+.idea/

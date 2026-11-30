@@ -1,0 +1,14 @@
+[package]
+name = "smartlang"
+version = "0.1.0"
+edition = "2021"
+description = "Compiler front-end for SmartLang (CS426 term project)"
+
+# The compiler binary: `cargo run -- path/to/file.sl`
+[[bin]]
+name = "smartlangc"
+path = "src/main.rs"
+
+# No external crates on purpose: the lexer and parser are hand-written,
+# because that is exactly what the course grades.
+[dependencies]
