@@ -44,6 +44,5 @@ parse tree format.
 - `main` always builds. Never push broken code to `main`.
 - One branch per piece of work: `lexer`, `parser-stmts`, `types`, ...
 - Open a pull request; **the other person reviews it** before merging.
-  (This is viva prep: you'll be asked about code you didn't write.)
 - Before every push: `cargo fmt && cargo clippy && cargo test`.
 - When a module is done, delete its `#[ignore]` lines so its tests run.
