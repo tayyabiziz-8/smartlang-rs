@@ -15,44 +15,53 @@ pub fn is_numeric(t: Type) -> bool {
 
 /// Type of `left op right`, or an error message.
 pub fn binary_result(op: BinaryOp, left: Type, right: Type) -> Result<Type, String> {
-    // TODO(Partner): one `match op { ... }` using the table in LANGUAGE.md.
-    //   Add | Sub | Mul | Div -> both numeric; Float if either is Float
-    //   Mod                   -> both Int
-    //   Lt | Gt | LtEq | GtEq -> both numeric, or both Char -> Bool
-    //   Eq | NotEq            -> same type, or both numeric -> Bool
-    //   And | Or              -> both Bool -> Bool
-    Err(format!(
-        "TODO: operator '{}' on '{}' and '{}' not checked yet",
-        op.symbol(),
-        left,
-        right
-    ))
+    use BinaryOp::*;
+    let both_numeric = is_numeric(left) && is_numeric(right);
+    let both = |t: Type| left == t && right == t;
+
+    let result = match op {
+        Add | Sub | Mul | Div if both(Type::Int) => Some(Type::Int),
+        Add | Sub | Mul | Div if both_numeric => Some(Type::Float),
+        Mod if both(Type::Int) => Some(Type::Int),
+        Lt | Gt | LtEq | GtEq if both_numeric || both(Type::Char) => Some(Type::Bool),
+        Eq | NotEq if both_numeric || left == right => Some(Type::Bool),
+        And | Or if both(Type::Bool) => Some(Type::Bool),
+        _ => None,
+    };
+    result.ok_or_else(|| {
+        format!(
+            "operator '{}' cannot be applied to '{left}' and '{right}'",
+            op.symbol()
+        )
+    })
 }
 
 /// Type of `op operand`, or an error message.
 pub fn unary_result(op: UnaryOp, operand: Type) -> Result<Type, String> {
-    // TODO(Partner): Neg -> numeric, same type.  Not -> Bool only.
-    Err(format!(
-        "TODO: operator '{}' on '{}' not checked yet",
-        op.symbol(),
-        operand
-    ))
+    let ok = match op {
+        UnaryOp::Neg => is_numeric(operand),
+        UnaryOp::Not => operand == Type::Bool,
+    };
+    if ok {
+        Ok(operand)
+    } else {
+        Err(format!(
+            "operator '{}' cannot be applied to '{operand}'",
+            op.symbol()
+        ))
+    }
 }
 
 /// Can a value of type `value` be stored in a variable of type `target`?
 /// (Also used for passing arguments and for return values.)
 pub fn can_assign(target: Type, value: Type) -> bool {
-    // TODO(Partner): same type, or Int -> Float.
-    let _ = (target, value);
-    false
+    target == value || (target == Type::Float && value == Type::Int)
 }
 
 /// Is `(to) expr` allowed when expr has type `from`?
 pub fn can_cast(from: Type, to: Type) -> bool {
-    // TODO(Partner): any of int/float/char to any of int/float/char.
-    // bool can only be "cast" to bool.
-    let _ = (from, to);
-    false
+    // int, float and char convert freely; bool only to itself.
+    (from == Type::Bool) == (to == Type::Bool)
 }
 
 #[cfg(test)]
@@ -62,7 +71,6 @@ mod tests {
     use Type::*;
 
     #[test]
-    #[ignore = "remove once types.rs is implemented"]
     fn arithmetic() {
         assert_eq!(binary_result(Add, Int, Int), Ok(Int));
         assert_eq!(binary_result(Add, Int, Float), Ok(Float));
@@ -73,7 +81,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "remove once types.rs is implemented"]
     fn comparisons_and_logic() {
         assert_eq!(binary_result(Lt, Int, Float), Ok(Bool));
         assert_eq!(binary_result(Lt, Char, Char), Ok(Bool));
@@ -86,7 +93,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "remove once types.rs is implemented"]
     fn assign_and_cast() {
         assert!(can_assign(Float, Int));
         assert!(!can_assign(Int, Float));
