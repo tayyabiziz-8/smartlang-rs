@@ -31,7 +31,7 @@ the simplest option. Change them together, not alone.
 |------------|---------|
 | Keyword    | `int float char bool const if else for while return true false` |
 | Identifier | letter or `_`, then letters / digits / `_` → `count`, `_tmp1` |
-| Literal    | int `42` · float `3.14` (digits on both sides of `.`) · char `'a'`, `'\n'` · bool `true` / `false` |
+| Literal    | int `42` · float `3.14` (digits on both sides of `.`) · char `'a'`, `'\n'` (escapes: `\n \t \r \0 \ \'`) · bool `true` / `false` |
 | Operator   | `+ - * / %` · `= == != < > <= >=` · `&& \|\| !` |
 | Delimiter  | `( ) { } , ;` |
 
@@ -45,7 +45,7 @@ the simplest option. Change them together, not alone.
 | `@`, `#`, `$` | unknown character |
 | `12abc`      | number glued to letters |
 | `1.2.3`, `5.` | malformed float |
-| `'ab'`, `'a` | bad / unterminated char literal |
+| `'ab'`, `''`, `'\q'`, `'a` | bad / unterminated char literal |
 | `&`, `\|`     | single `&` / `\|` is not an operator |
 | `/* ...` EOF | unterminated comment |
 | `99999999999999999999` | integer literal too large for 64 bits |
@@ -221,6 +221,14 @@ L2:
 
 `&&` and `||` are evaluated as normal operators (`t3 = t1 && t2`), no
 short-circuit jumps. **(our choice — simpler)**
+
+Global initializers come first, before any function label. Names:
+
+- A variable that shadows an outer one is renamed `x.1` (`x.2` one level
+  deeper), because TAC has no scopes.
+- Temps and labels skip any name the program declares itself, such as a user
+  variable called `t1`.
+- Automatic int → float widening is not written out; only explicit casts are.
 
 ## 7. Parse tree
 
