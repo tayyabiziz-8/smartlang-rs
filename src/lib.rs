@@ -13,10 +13,6 @@
 //!   Partner: lexer.rs, types.rs, tac.rs, tests/samples/
 //!   Done:    token.rs, ast.rs, diagnostics.rs, parse_tree.rs, main.rs
 
-// Scaffold phase: lots of things are declared but not used yet.
-// Delete this line once all phases are wired up, then fix the warnings.
-#![allow(dead_code)]
-
 pub mod ast;
 pub mod diagnostics;
 pub mod lexer;
