@@ -28,13 +28,13 @@ cargo test                                                    # all tests
 |---|---|---|
 | `token.rs`, `ast.rs`, `diagnostics.rs` | shared contract | done, change only after telling the other person |
 | `parse_tree.rs`, `main.rs` | shared | done |
-| `lexer.rs` | Member 2 | TODO |
-| `types.rs` | Member 2 | TODO (pure type-rule functions) |
-| `tac.rs` | Member 2 | TODO |
+| `lexer.rs` | Member 2 | done |
+| `types.rs` | Member 2 | done (pure type-rule functions) |
+| `tac.rs` | Member 2 | done |
 | `tests/samples/` | Member 2 | add more as you go |
-| `parser.rs` | T | TODO |
-| `symbols.rs` | T | TODO |
-| `semantic.rs` | T | TODO |
+| `parser.rs` | T | done |
+| `symbols.rs` | T | done |
+| `semantic.rs` | T | done |
 
 Read **`LANGUAGE.md`** first: grammar, token rules, type rules, TAC format,
 parse tree format.
