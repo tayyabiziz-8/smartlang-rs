@@ -91,9 +91,10 @@ unary        → ("!" | "-") unary
              | "(" type ")" unary          ← cast, e.g. (int) x
              | primary
 primary      → INT_LIT | FLOAT_LIT | CHAR_LIT | "true" | "false"
-             | IDENT "(" args? ")"          ← function call
+             | call
              | IDENT
              | "(" expr ")"
+call         → IDENT "(" args? ")"
 args         → expr ("," expr)*
 ```
 
@@ -107,8 +108,13 @@ args         → expr ("," expr)*
 `* / %` → unary `! -` and casts. All binary operators are left-associative.
 
 **Syntax error recovery:** panic mode. On error, record
-`expected X, found Y`, skip to the next `;` or `}` or statement keyword, and
-continue.
+`expected X, found Y`, skip to the next `;`, `{`, `}` or statement keyword, and
+continue. Two refinements keep one mistake from producing many errors:
+
+- Broken `( ... )` header of an `if`, `while`, `for` or function: skip to its
+  `{`, so the body and any `else` are still parsed.
+- Broken item at the top level: skip to the next type keyword or `const`,
+  because nothing else can start an item.
 
 ## 4. Semantic rules
 
