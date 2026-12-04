@@ -31,7 +31,7 @@ the simplest option. Change them together, not alone.
 |------------|---------|
 | Keyword    | `int float char bool const if else for while return true false` |
 | Identifier | letter or `_`, then letters / digits / `_` → `count`, `_tmp1` |
-| Literal    | int `42` · float `3.14` (digits on both sides of `.`) · char `'a'`, `'\n'` · bool `true` / `false` |
+| Literal    | int `42` · float `3.14` (digits on both sides of `.`) · char `'a'`, `'\n'` (escapes: `\n \t \r \0 \ \'`) · bool `true` / `false` |
 | Operator   | `+ - * / %` · `= == != < > <= >=` · `&& \|\| !` |
 | Delimiter  | `( ) { } , ;` |
 
@@ -45,7 +45,7 @@ the simplest option. Change them together, not alone.
 | `@`, `#`, `$` | unknown character |
 | `12abc`      | number glued to letters |
 | `1.2.3`, `5.` | malformed float |
-| `'ab'`, `'a` | bad / unterminated char literal |
+| `'ab'`, `''`, `'\q'`, `'a` | bad / unterminated char literal |
 | `&`, `\|`     | single `&` / `\|` is not an operator |
 | `/* ...` EOF | unterminated comment |
 | `99999999999999999999` | integer literal too large for 64 bits |
@@ -91,9 +91,10 @@ unary        → ("!" | "-") unary
              | "(" type ")" unary          ← cast, e.g. (int) x
              | primary
 primary      → INT_LIT | FLOAT_LIT | CHAR_LIT | "true" | "false"
-             | IDENT "(" args? ")"          ← function call
+             | call
              | IDENT
              | "(" expr ")"
+call         → IDENT "(" args? ")"
 args         → expr ("," expr)*
 ```
 
@@ -107,8 +108,13 @@ args         → expr ("," expr)*
 `* / %` → unary `! -` and casts. All binary operators are left-associative.
 
 **Syntax error recovery:** panic mode. On error, record
-`expected X, found Y`, skip to the next `;` or `}` or statement keyword, and
-continue.
+`expected X, found Y`, skip to the next `;`, `{`, `}` or statement keyword, and
+continue. Two refinements keep one mistake from producing many errors:
+
+- Broken `( ... )` header of an `if`, `while`, `for` or function: skip to its
+  `{`, so the body and any `else` are still parsed.
+- Broken item at the top level: skip to the next type keyword or `const`,
+  because nothing else can start an item.
 
 ## 4. Semantic rules
 
@@ -215,6 +221,14 @@ L2:
 
 `&&` and `||` are evaluated as normal operators (`t3 = t1 && t2`), no
 short-circuit jumps. **(our choice — simpler)**
+
+Global initializers come first, before any function label. Names:
+
+- A variable that shadows an outer one is renamed `x.1` (`x.2` one level
+  deeper), because TAC has no scopes.
+- Temps and labels skip any name the program declares itself, such as a user
+  variable called `t1`.
+- Automatic int → float widening is not written out; only explicit casts are.
 
 ## 7. Parse tree
 

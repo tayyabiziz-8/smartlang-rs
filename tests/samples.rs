@@ -51,7 +51,6 @@ fn parse_expect(source: &str) -> Vec<(Phase, usize)> {
 }
 
 #[test]
-#[ignore = "enable once lexer + parser + semantic are in"]
 fn valid_programs_have_no_errors() {
     for path in files_in("tests/samples/valid") {
         let errs = compile(&fs::read_to_string(&path).unwrap());
@@ -64,7 +63,6 @@ fn valid_programs_have_no_errors() {
 }
 
 #[test]
-#[ignore = "enable once lexer + parser + semantic are in"]
 fn error_programs_report_expected_errors() {
     for path in files_in("tests/samples/errors") {
         let src = fs::read_to_string(&path).unwrap();
