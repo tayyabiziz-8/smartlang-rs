@@ -1,5 +1,3 @@
-//! OWNER: Danish
-//!
 //! Scoped symbol table = a stack of scopes. Each scope is a HashMap.
 //!   enter_scope() when you enter a function body, block, or for-loop
 //!   exit_scope()  when you leave it (save a copy so we can print it later)

@@ -1,5 +1,3 @@
-//! OWNER: Partner
-//!
 //! Runs every file in tests/samples/.
 //!   valid/   -> must produce zero errors
 //!   errors/  -> first line `// EXPECT: Phase line N, ...` lists exactly the

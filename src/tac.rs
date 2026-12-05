@@ -1,5 +1,3 @@
-//! OWNER: Partner
-//!
 //! Tree -> three-address code. Only runs when there are zero errors.
 //! Format examples are in LANGUAGE.md section 6.
 

@@ -1,5 +1,3 @@
-//! OWNER: Partner
-//!
 //! Source text -> tokens. Rules are in LANGUAGE.md section 2.
 //!
 //! On a bad lexeme: push a Diagnostic::lexical(line, ...), skip the bad

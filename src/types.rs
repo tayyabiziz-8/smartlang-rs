@@ -1,5 +1,3 @@
-//! OWNER: Partner
-//!
 //! The type rules from LANGUAGE.md section 4, as small pure functions.
 //! No symbol table, no tree walking, no borrowing headaches: types in,
 //! answer out. The semantic analyzer calls these.

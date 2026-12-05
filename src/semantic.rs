@@ -1,13 +1,11 @@
-//! OWNER: Danish
-//!
 //! Two passes over the tree:
 //!   Pass 1: put every function signature (and global var) in the global
 //!           scope, so functions can be called before they are defined.
 //!   Pass 2: walk each function body and check the rules in LANGUAGE.md
 //!           section 4.
 //!
-//! The actual type rules (what does int + float give?) live in types.rs
-//! (Partner). This file decides WHEN to ask them and reports the errors.
+//! The actual type rules (what does int + float give?) live in types.rs.
+//! This file decides WHEN to ask them and reports the errors.
 //!
 //! Checklist:
 //!   [x] redeclaration in the same scope

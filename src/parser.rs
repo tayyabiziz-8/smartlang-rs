@@ -1,5 +1,3 @@
-//! OWNER: Danish
-//!
 //! Recursive-descent parser: one function per grammar rule in LANGUAGE.md
 //! section 3. Tokens -> (AST for later phases) + (parse tree for output).
 //!

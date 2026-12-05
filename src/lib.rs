@@ -7,11 +7,6 @@
 //!   ast.rs          the parse tree every later phase walks
 //!   diagnostics.rs  one error type for all phases
 //!   parse_tree.rs   the concrete parse tree + its printers (finished)
-//!
-//! Ownership:
-//!   Danish:  parser.rs, symbols.rs, semantic.rs
-//!   Partner: lexer.rs, types.rs, tac.rs, tests/samples/
-//!   Done:    token.rs, ast.rs, diagnostics.rs, parse_tree.rs, main.rs
 
 pub mod ast;
 pub mod diagnostics;
